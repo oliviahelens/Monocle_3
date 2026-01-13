@@ -4,4 +4,5 @@
 .Ruserdata
 cds_ref_test_models.tar
 cds_ref_test_models/
+.DS_Store
 
