@@ -7,7 +7,7 @@ This project follows the Monocle 3 tutorials, with supplementary code for steps 
 
 - `monocle_3_installation.R` - Package installation
 - `monocle_3_clustering.R` - Cell clustering workflow
-- `monocle_3_si...trajectories.R` - Trajectory inference and pseudotime analysis
+- `monocle_3_single_cell_trajectories.R` - Trajectory inference and pseudotime analysis
 
 ## Analysis Overview
 

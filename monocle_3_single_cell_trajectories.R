@@ -245,7 +245,7 @@ colData(cds)$assigned_cell_type <- dplyr::recode(colData(cds)$assigned_cell_type
                                                  "12"="Excretory gland",
                                                  "13"="Chemosensory neurons",
                                                  "14"="Interneurons",
-                                                 "15"="Unclassified eurons",
+                                                 "15"="Unclassified neurons",
                                                  "16"="Ciliated neurons",
                                                  "17"="Pharyngeal gland cells",
                                                  "18"="Unclassified neurons",
@@ -411,8 +411,8 @@ options(timeout = 300)
 
 # Load the reference data set
 matrix_ref <- readMM(gzcon(url("https://depts.washington.edu:/trapnell-lab/software/monocle3/mouse/data/cao.mouse_embryo.sample.mtx.gz")))
-cell_ann_ref <- read.csv(gzcon(url("https://depts.washington.edu:/trapnell-lab/software/monocle3/mouse/data/cao.mouse_embryo.sample.coldata.txt.gz"), text=TRUE), sep='\t')
-gene_ann_ref <- read.csv(gzcon(url("https://depts.washington.edu:/trapnell-lab/software/monocle3/mouse/data/cao.mouse_embryo.sample.rowdata.txt.gz"), text=TRUE), sep='\t')
+cell_ann_ref <- read.csv(gzcon(url("https://depts.washington.edu:/trapnell-lab/software/monocle3/mouse/data/cao.mouse_embryo.sample.coldata.txt.gz"), header=TRUE), sep='\t')
+gene_ann_ref <- read.csv(gzcon(url("https://depts.washington.edu:/trapnell-lab/software/monocle3/mouse/data/cao.mouse_embryo.sample.rowdata.txt.gz"), header=TRUE), sep='\t')
 
 cds_ref <- new_cell_data_set(matrix_ref,
                              cell_metadata = cell_ann_ref,
@@ -420,8 +420,8 @@ cds_ref <- new_cell_data_set(matrix_ref,
 
 # Load the query data set
 matrix_qry <- readMM(gzcon(url("https://depts.washington.edu:/trapnell-lab/software/monocle3/mouse/data/srivatsan.mouse_embryo_scispace.sample.mtx.gz")))
-cell_ann_qry <- read.csv(gzcon(url("https://depts.washington.edu:/trapnell-lab/software/monocle3/mouse/data/srivatsan.mouse_embryo_scispace.sample.coldata.txt.gz"), text=TRUE), sep='\t')
-gene_ann_qry <- read.csv(gzcon(url("https://depts.washington.edu:/trapnell-lab/software/monocle3/mouse/data/srivatsan.mouse_embryo_scispace.sample.rowdata.txt.gz"), text=TRUE), sep='\t')
+cell_ann_qry <- read.csv(gzcon(url("https://depts.washington.edu:/trapnell-lab/software/monocle3/mouse/data/srivatsan.mouse_embryo_scispace.sample.coldata.txt.gz"), header=TRUE), sep='\t')
+gene_ann_qry <- read.csv(gzcon(url("https://depts.washington.edu:/trapnell-lab/software/monocle3/mouse/data/srivatsan.mouse_embryo_scispace.sample.rowdata.txt.gz"), header=TRUE), sep='\t')
 
 cds_qry <- new_cell_data_set(matrix_qry,
                              cell_metadata = cell_ann_qry,
