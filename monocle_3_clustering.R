@@ -47,7 +47,7 @@ ggsave("graphs/clustering/unlabeled_baseline.png", p, width=6, height=4, dpi=300
 
 # Color cells with premade manually annotated set
 p <- plot_cells(cds_elegans, color_cells_by="cao_cell_type")
-ggsave("graphs/clustering/cao_cell_type_manually_annoted_cells_pre_BEC.png", p, width=6, height=4, dpi=300)
+ggsave("graphs/clustering/cao_cell_type_manually_annotated_cells_pre_BEC.png", p, width=6, height=4, dpi=300)
 
 # Test coloring by gene
 p <- plot_cells(cds_elegans, genes=c("cpna-2", "egl-21", "ram-2", "inos-1"))
@@ -126,7 +126,7 @@ colData(cds_elegans)$assigned_cell_type <- dplyr::recode(colData(cds_elegans)$as
                                                  "12"="Excretory gland",
                                                  "13"="Chemosensory neurons",
                                                  "14"="Interneurons",
-                                                 "15"="Unclassified eurons",
+                                                 "15"="Unclassified neurons",
                                                  "16"="Ciliated neurons",
                                                  "17"="Pharyngeal gland cells",
                                                  "18"="Unclassified neurons",
@@ -159,9 +159,9 @@ cds_5_subset <- choose_cells(cds_elegans)
 pr_graph_test_res <- graph_test(cds_5_subset, neighbor_graph="knn", cores=8)
 pr_deg_ids <- row.names(subset(pr_graph_test_res, morans_I > 0.01 & q_value < 0.05))
 
-# Take all the genes that vary across this set of cells and group those 
+# Take all the genes that vary across this set of cells and group those
 # that have similar patterns of expression into modules
-gene_module_df <- find_gene_modules(cds_6_subset[pr_deg_ids,], resolution=1e-3)
+gene_module_df <- find_gene_modules(cds_5_subset[pr_deg_ids,], resolution=1e-3)
 
 # Plot the modules
 p <- plot_cells(cds_5_subset, genes=gene_module_df, 
